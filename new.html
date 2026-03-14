@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusive E-Commerce Template</title>
+    <link rel="stylesheet" href="index.css">
+    </head>
+
+
+    <style>
+
+ 
+/* --- Authentication Page Container --- */
+.auth-page-container {
+    display: flex;
+    /* justify-content: center; */
+    margin-left: 10%;
+    width: 80%; /* Total width of the modal/page */
+    max-width: 1200px;
+    height: 700px; /* Fixed height for visual appeal */
+    background-color: #fff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Left Side: Visuals --- */
+.auth-visual-side {
+    flex: 1; /* Takes 50% of the width */
+    background: url('path/to/shopping_visual.png') no-repeat center center/cover;
+    /* Use the actual image you provided as a background or place the <img> inside */
+    background-color: #CCF2FF; /* Light blue background color visible around the elements */
+    display: flex; /* Assuming the image is centered content */
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* If you use the <img> tag directly, style it like this: */
+.auth-visual-side img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* --- Right Side: Form --- */
+.auth-form-side {
+    flex: 1; /* Takes 50% of the width */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.form-content-wrapper {
+    width: 80%;
+    max-width: 400px;
+}
+
+.form-title {
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.form-subtitle {
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+/* --- Form Elements --- */
+.account-form {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* Space between input fields */
+    margin-bottom: 40px;
+}
+
+.form-input {
+    border: none;
+    border-bottom: 1px solid #E0E0E0; /* Light grey underline */
+    padding: 8px 0;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-input:focus {
+    border-bottom-color: #000;
+}
+
+/* --- Buttons --- */
+.create-account-btn {
+    background-color: #DB4444; /* Primary red color */
+    color: #fff;
+    padding: 14px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.create-account-btn:hover {
+    background-color: #E05D5D;
+}
+
+.google-sign-in-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    background-color: #fff;
+    color: #000;
+    border: 1px solid #E0E0E0;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.google-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+/* --- Login Prompt --- */
+.login-prompt {
+    text-align: center;
+    font-size: 14px;
+}
+
+.login-link {
+    color: #DB4444; /* Red link color */
+    font-weight: 500;
+    margin-left: 5px;
+    transition: color 0.3s;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}
+
+
+
+
+.form-content-wrapper {
+    width: 80%;
+    max-width: 400px;
+}
+
+.form-title {
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.form-subtitle {
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+/* --- Form Elements --- */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* Space between input fields */
+    margin-bottom: 40px;
+}
+
+.form-input {
+    border: none;
+    border-bottom: 1px solid #E0E0E0; 
+    padding: 8px 0;
+    font-size: 16px;
+    outline: none;
+}
+
+.form-input:focus {
+    border-bottom-color: #000;
+}
+
+/* --- Log In Button and Forgot Password Link Container --- */
+.login-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+/* --- Log In Button (Reusing Create Account button style) --- */
+.log-in-btn {
+    background-color: #DB4444; /* Primary red color */
+    color: #fff;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.log-in-btn:hover {
+    background-color: #E05D5D;
+}
+
+/* --- Forgot Password Link --- */
+.forgot-password-link {
+    color: #DB4444; /* Red link color */
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.forgot-password-link:hover {
+    text-decoration: underline;
+}
+    </style>
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">Exclusive</div>
+            <nav class="primary-nav">
+                <a href="index.html" >Home</a>
+                <a href="#">Contact</a>
+                <a href="#">About</a>
+                <a href="signup.html">Sign Up</a>
+            </nav>
+            <div class="search-bar">
+                <input type="text" placeholder="What are you looking for?">
+                <button class="search-icon">🔎</button>
+            </div>
+            <div class="user-actions">
+                <span class="favorite-icon">♡</span>
+                <span class="cart-icon">🛒</span>
+            </div>
+        </div>
+        <div class="divider"></div>
+    </header>
+
+
+
+
+
+    <div class="auth-page-container">
+        <div class="auth-visual-side">
+            </div>
+
+        <div class="auth-form-side">
+            <div class="form-content-wrapper">
+                <h1 class="form-title">Create an account</h1>
+                <p class="form-subtitle">Enter your details below</p>
+
+                <form class="account-form login-form">
+                    <input type="text" placeholder="Email or Phone Number" required class="form-input">
+                    <input type="password" placeholder="Password" required class="form-input">
+                    
+                    <div class="login-action-row">
+                        <button type="submit" class="log-in-btn">Log In</button>
+                        <a href="#" class="forgot-password-link">Forget Password?</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-content-wrapper">
+
+            <div class="footer-column subscribe-column">
+                <h3 class="footer-title">Exclusive</h3>
+                <h4 class="footer-subtitle">Subscribe</h4>
+                <p class="footer-text">Get 10% off your first order</p>
+                <div class="subscribe-input-wrapper">
+                    <input type="email" placeholder="Enter your email" class="subscribe-input">
+                    <button class="subscribe-icon">➤</button>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3 class="footer-title">Support</h3>
+                <p class="footer-text">111 Bijoy sarani, Dhaka, DH 1515, Bangladesh.</p>
+                <p class="footer-text email-link">exclusive@gmail.com</p>
+                <p class="footer-text phone-number">+88015-88888-9999</p>
+            </div>
+
+            <div class="footer-column">
+                <h3 class="footer-title">Account</h3>
+                <ul class="footer-links">
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Login / Register</a></li>
+                    <li><a href="#">Cart</a></li>
+                    <li><a href="#">Wishlist</a></li>
+                    <li><a href="#">Shop</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3 class="footer-title">Quick Link</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms Of Use</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column download-column">
+                <h3 class="footer-title">Download App</h3>
+                <p class="footer-text small-text">Save $3 with App New User Only</p>
+                <div class="app-download-area">
+                    <div class="qr-code">
+                        <img src="path/to/qr_code.png" alt="QR Code" style="width: 80px; height: 80px;">
+                    </div>
+                    <div class="app-stores">
+                        <img src="path/to/google_play.png" alt="Google Play" class="app-badge">
+                        <img src="path/to/app_store.png" alt="App Store" class="app-badge">
+                    </div>
+                </div>
+                <div class="social-icons">
+                    <a href="#">f</a>
+                    <a href="#">t</a>
+                    <a href="#">i</a>
+                    <a href="#">l</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="copyright-bar">
+            <p>© Copyright Rimel 2022. All right reserved</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+
+
+
+
+
+  
